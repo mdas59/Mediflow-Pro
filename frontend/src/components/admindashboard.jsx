@@ -92,7 +92,7 @@ const AdminDashboard = ({ username, onLogout, refreshProducts }) => {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-grow-1 overflow-auto">
+      <div className="flex-grow-1 overflow-auto" style={{ width: '90%' }}>
         {activeTab === "remarks" ? (
           <AdminRemarks />
         ) : activeTab === "employees" ? (
