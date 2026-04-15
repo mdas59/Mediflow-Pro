@@ -44,7 +44,7 @@ const AdminDashboard = ({ username, onLogout, refreshProducts }) => {
 
         <div className="nav nav-pills flex-column mb-auto">
           <button
-            className={`nav-link text-white text-start mb-2 border-0 ${activeTab === "employees" ? "active" : "bg-transparent"}`}
+            className={`nav-link text-white text-start mb-2 ${activeTab === "employees" ? "active" : "bg-transparent"}`}
             onClick={() => {
               setActiveTab("employees");
               setSelectedEmployee(null);
