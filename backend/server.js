@@ -154,7 +154,7 @@ app.post("/register", async (req, res) => {
   const { username, email, password, accesstoken } = req.body;
 
   // GATEKEEPER LOGIC:
-  // We check the hardcoded VITE_ACCESS_TOKEN.
+  // We check the hardcoded ACCESS_TOKEN.
   // If it doesn't match, we stop the registration immediately
   if (accesstoken === process.env.ACCESS_TOKEN) {
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -196,7 +196,7 @@ app.post("/login", async (req, res) => {
     });
   }
 
-  // 2. REGULAR USER LOGIN (Uncomment this section)
+  // 2. REGULAR USER LOGIN 
   const user = await User.findOne({ email });
   if (user && (await bcrypt.compare(password, user.password))) {
     const token = jwt.sign({ id: user._id, role: "user" }, JWT_SECRET, {
@@ -216,7 +216,7 @@ app.post("/login", async (req, res) => {
     });
   }
 
-  // 3. ONLY return 401 if BOTH checks above fail
+  // 3. Return 401 if BOTH checks above fail
   else {
     console.log("Login failed for:", email);
     res.status(401).json({ message: "Invalid credentials" });
@@ -339,7 +339,7 @@ app.get("/admin/filters-metadata", isAdmin, async (req, res) => {
     const uniqueDoctorNames = await Remark.distinct("doctorName");
     const uniqueAreas = await Remark.distinct("address");
 
-    // Get all employee usernames from the User collection (excluding admins if necessary)
+    // Get all employee usernames from the User collection 
     const employees = await User.find({ role: { $ne: "admin" } }, "username");
     const employeeNames = employees.map((e) => e.username);
 
@@ -377,7 +377,7 @@ app.get("/admin/remarks", isAdmin, async (req, res) => {
       endOfDay.setHours(23, 59, 59, 999);
 
       query.createdAt = { $gte: startOfDay, $lte: endOfDay };
-    } // 4. Filter by Employee Name (requires finding the User ID first)
+    } // 4. Filter by Employee Name which requires finding the User ID 
     if (employeeName) {
       const user = await User.findOne({
         username: { $regex: employeeName, $options: "i" },
@@ -480,7 +480,7 @@ app.post(
       console.log(details);
       const productId = details.name.toLowerCase().replace(/\s+/g, "-");
 
-      // 2.BLOCK SUBMISSION IF ID EXISTS
+      // 2..Block submission if id already exists
       const existing = await Product.findOne({ id: productId });
       if (existing)
         return res
