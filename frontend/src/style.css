@@ -107,7 +107,7 @@ body {
     align-items: center;
 }
 
-.hero-title {
+.hero-title-animated {
     font-size: 3.5rem;
     font-weight: 700;
     margin-bottom: 20px;
@@ -115,7 +115,7 @@ body {
     text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
 }
 
-.hero-subtitle {
+.hero-subtitle-fade {
     font-size: 1.5rem;
     font-weight: 300;
     margin-bottom: 30px;
