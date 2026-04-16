@@ -85,14 +85,6 @@ const Hero = ({ setPage }) => {
       id="hero"
       ref={scope}
       className="hero-section"
-      style={{
-        background: "#ffffff",
-        position: "relative",
-        overflow: "hidden",
-        minHeight: "85vh",
-        display: "flex",
-        alignItems: "center",
-      }}
     >
       {particles.map((p) => (
         <i
